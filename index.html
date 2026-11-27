@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>A letter for Mahi</title>
+  <meta name="description" content="Someone has a question for you, Mahi." />
+  <meta property="og:title" content="A letter for Mahi 💌" />
+  <meta property="og:description" content="Light the candles. It's a love story, after all." />
+  <meta name="theme-color" content="#1a0710" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕯️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="warmth" aria-hidden="true"></div>
+
+  <div class="candles" id="candles" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <div class="music needs-tap" id="music">
+    <div class="music-disc"><div id="ytPlayer"></div></div>
+    <div class="music-meta">
+      <span class="music-title">Love Story (Taylor's Version)</span>
+      <span class="music-sub"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="musicSub">Tap anywhere for sound</span></span>
+    </div>
+    <button class="music-btn" id="musicBtn" aria-label="Play music"></button>
+  </div>
+
+  <main>
+    <!-- 0. Wish -->
+    <section class="screen is-active" id="s-wish" aria-label="Make a wish">
+      <h1 class="wish-title">Mahi, make a wish.</h1>
+      <span class="ornament" aria-hidden="true"></span>
+      <p class="sub">Then light the candles.</p>
+      <button class="btn btn-gold" id="lightBtn">Light the candles</button>
+    </section>
+
+    <!-- 1. Envelope -->
+    <section class="screen" id="s-envelope" aria-label="Envelope">
+      <p class="intro">Now, this one's for you.</p>
+      <button class="envelope" id="openEnvelope" aria-label="Open the letter">
+        <span class="env-back"></span>
+        <span class="env-letter">Dear Mahi…</span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="seal">M</span>
+      </button>
+      <p class="hint">Tap the seal to open</p>
+    </section>
+
+    <!-- 2. Letter -->
+    <section class="screen" id="s-letter" aria-label="Letter">
+      <article class="paper">
+        <span class="pressed" aria-hidden="true">🌹</span>
+        <p class="salutation">Dear Mahi,</p>
+        <p>You asked me to ask you out like a gentleman. So no "wyd", no "u up?". Just a proper letter, by candlelight, the way it should be done.</p>
+        <p>I've only known you a little while, and I'll admit it: I was <em>enchanted to meet you</em>.</p>
+        <p>I'd like to trade the chat window for a real table, real coffee (or dessert, your call), and an evening of hearing your hot takes on which era is the best one.</p>
+        <p>I'll be on time. I'll hold the door. I'll let you pick the playlist.</p>
+        <p class="signoff">Yours, hopefully,<br /><span id="fromName">a gentleman</span></p>
+      </article>
+      <button class="btn btn-primary" data-go="s-question">I have a question for you</button>
+    </section>
+
+    <!-- 3. Question -->
+    <section class="screen" id="s-question" aria-label="The question">
+      <p class="lyric">"Let's begin our story"</p>
+      <h2 class="question" id="question">Mahi, will you go on a date with me?</h2>
+      <div class="choices">
+        <button class="btn btn-primary btn-yes" id="yesBtn">Yes</button>
+        <button class="btn btn-ghost btn-no" id="noBtn">No</button>
+      </div>
+      <p class="no-msg" id="noMsg" aria-live="polite"></p>
+    </section>
+
+    <!-- 4. Plan -->
+    <section class="screen" id="s-plan" aria-label="Plan the date">
+      <h2 class="title">You said yes.</h2>
+      <span class="ornament" aria-hidden="true"></span>
+      <p class="sub">Now let's plan the whole day.</p>
+
+      <div class="block">
+        <p class="block-title">Pick a ready-made day</p>
+        <div class="eras" id="presets" role="radiogroup" aria-label="Ready-made days"></div>
+      </div>
+
+      <div class="block">
+        <p class="block-title">Or mix and match</p>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <ol class="timeline" id="timeline" aria-live="polite"></ol>
+
+      <label class="field">
+        <span>Which day works for you?</span>
+        <input type="date" id="dateInput" />
+      </label>
+
+      <button class="btn btn-gold" id="confirmBtn" disabled>Lock it in</button>
+    </section>
+
+    <!-- 5. Ticket -->
+    <section class="screen" id="s-ticket" aria-label="Your ticket">
+      <div class="ticket-tilt" id="ticketTilt">
+        <div class="ticket" id="ticket">
+          <div class="ticket-main">
+            <p class="ticket-tour">Mahi &amp; Tushar</p>
+            <p class="ticket-sub">The First Date Era</p>
+            <dl class="ticket-info">
+              <div><dt>Date</dt><dd id="tDate">—</dd></div>
+              <div><dt>The day</dt><dd><ol class="t-list" id="tPlan"></ol></dd></div>
+              <div><dt>Soundtrack</dt><dd id="tSong">—</dd></div>
+              <div><dt>Dress code</dt><dd>Whatever makes you feel like you</dd></div>
+            </dl>
+          </div>
+          <div class="ticket-stub">
+            <span>Admit</span>
+            <strong>2</strong>
+            <span>Row 13</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bracelet" id="bracelet" aria-label="Pearl and gold bracelet spelling MAHI"></div>
+      <p class="bracelet-note">A little bracelet, Eras style. Wear it to the date.</p>
+
+      <div class="actions">
+        <button class="btn btn-gold" id="sendTicketBtn">Send the ticket on WhatsApp</button>
+        <p class="hint" id="sendHint" aria-live="polite"></p>
+      </div>
+
+      <button class="btn btn-ghost small" id="restartBtn">Read the letter again</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
